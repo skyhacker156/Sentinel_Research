@@ -47,7 +47,7 @@ Claude wrote a standalone script for the founder to run locally. It is built fro
 **Admission rules:**
 
 - PASS requires all of C1–C7.
-- HOLD applies if any criterion fails. C4 agreement of 5% or less would show an inverted side convention, which is a material defect.
+- HOLD applies if any criterion fails. A quote-rule disagreement is a diagnostic only and does not by itself establish an inverted side convention (corrected under SCL-003C3-V, V4).
 - INSUFFICIENT EVIDENCE applies if the raw recording is missing or does not match.
 
 The 90% and 95% thresholds are the verifier's choices, set before any run. They are not founder policy.
@@ -62,7 +62,7 @@ No correction list from another reviewer was found in Git. The corrections below
 
 | # | Correction |
 |---|---|
-| K1 | Market-derived expected values removed from the source. C7 now compares a SHA-256 commitment of the canonical result string. Default output is public-safe (hashes, pass/fail, row-match counts); `--detail` adds private aggregates that must not be published |
+| K1 | Market-derived expected values removed from the source. C7 now compares a SHA-256 commitment of the canonical result string. *(Superseded by SCL-003C3-V P1: all output is local only pending a data-rights review, and evaluation hashes have been removed.)* |
 | K2 | The exchange-time imbalance variant is computed only on displayed rows; v1 was quadratic over all rows |
 | K3 | Displayed rows are matched to observer rows by full content, so duplicate receipt timestamps no longer break matching |
 | K4 | FD-SCL-003C1 is recorded in the output and applied as ΔF |
@@ -77,7 +77,7 @@ No correction list from another reviewer was found in Git. The corrections below
 | Evaluation | Equal to a separately written reference evaluator |
 | Public output | Contains no prices |
 | Default SCL-003 commitment | Correctly fails on synthetic data |
-| Inverted maker side | C4 fails and the inversion is flagged. C5 still matches, which shows that same-code agreement does not validate the side convention |
+| Inverted maker side | C4 fails, and the disagreement is reported as a diagnostic only. C5 still matches, which shows that same-code agreement does not validate the side convention |
 | Single corrupted observer value | C5 fails |
 | Dropped frame | Sequence gap detected; C1 fails |
 | Duplicate receipt timestamp | Rows matched and PASS |
@@ -97,3 +97,36 @@ No correction list from another reviewer was found in Git. The corrections below
 
 - Not yet run on the real recording, and not run on Windows.
 - Independence is partial: the verifier's author had read the observer, and the verifier shares the capture's input files and clock.
+
+## SCL-003C3-V: closure of GPT's review (verifier v4)
+
+**Review closed:** Sentinel_Research `gpt/scl-003-review` at `1fca89923478e572dad03670b77413bd0df2ee00`. Only the outstanding findings are addressed. The thresholds, FD-SCL-003C1, the original HOLD and all financial holds are unchanged.
+
+**Successor:** Sentinel_EAR `claude/scl-003-v` at `cff4c65fa2213ebe13afa9f0e4e9d0d26e61f68a`. The full closure table is in `scl003/SCL003_V_RETURN.md`.
+
+| File | SHA-256 |
+|---|---|
+| Verifier v4 | `8b07696fa475aa797dd73110653d081b9f2693e845e29f9909339311ffb02419` |
+| Tests | `dbaa06d9f3727a757e1a99b1ac2905ab351e7cf6ddefa273f9ab4a2ade3e52d5` |
+
+How each finding was closed:
+
+- **V1:** exchange-time order is checked, never sorted. If it is broken, C4 is `INCONCLUSIVE` and the result is HOLD.
+- **V2:** the scope is stated. Only bid, ask, flow_60s and move_60s_pct are verified.
+- **V3:**
+  - The display must exactly reconstruct the capture's display rule.
+  - Observer nulls are gated.
+  - New C0 binds the run to the SCL-003 capture window, requiring a terminal event and monotone receipt times.
+  - C7 is described as a shared-evaluator comparison.
+- **V4:** the side-inversion inference is removed. Disagreement is a diagnostic only.
+- **P1:** evaluation hashes are removed. All output is local only.
+
+**Targeted synthetic tests: 16 of 16 pass.** The 11 earlier checks are carried forward, plus five new controls:
+
+- unsorted exchange-time book states
+- unexpected observer null
+- display row omitted
+- display rows reordered
+- recording outside the capture window
+
+**Gate:** the verifier has not been run on the real tape. Do not run it there until this candidate has been retrieved and accepted.
