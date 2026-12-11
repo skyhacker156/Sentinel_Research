@@ -17,7 +17,8 @@ Repository abbreviations:
 | SCL-001 | Retrospective economic screening | **No record located** | — | Dispatch reference only |
 | SCL-002 | Retrospective economic screening | **No record located** | — | Dispatch reference only |
 | SCL-003 | Does decelerating selling pressure with stabilizing prices add predictive information? Prospective test | **HOLD**: no qualifying events, measurements unverified | OBSERVED, REPRODUCED (downstream), OPEN | [experiments/SCL-003.md](experiments/SCL-003.md) |
-| SCL-003C1 | Independent recomputation of SCL-003 measurements from raw messages | **Prepared, not run** | OPEN | [reviews/SCL-003-V_claude.md](reviews/SCL-003-V_claude.md) |
+| SCL-003C1 | Definition of ΔF for future replication | **FD-SCL-003C1 adopted** (post-assessment, not preregistration) | Founder decision | [experiments/SCL-003.md](experiments/SCL-003.md) |
+| SCL-003C2-V | Independent recomputation of SCL-003 measurements from raw messages | **Corrected verifier prepared, not run** | OPEN | [reviews/SCL-003-V_claude.md](reviews/SCL-003-V_claude.md) |
 | ETM-001 | Which established trading mechanisms could AI reasoning add to? | **Parked** | DOCUMENTED | SITF `claude/etm-001` |
 | RME-001 | Rule-constrained market behaviour, such as month-end flows | Concept retained; no executable net return established | DOCUMENTED | Hub |
 | SITF STR-002 | Zero-cost long-only historical survival screen | **Parked** by founder | — | Hub, FD-SITF-STR-002-PARK |

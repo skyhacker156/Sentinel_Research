@@ -53,3 +53,46 @@ Claude wrote a standalone script for the founder to run locally. It is built fro
 The 90% and 95% thresholds are the verifier's choices, set before any run. They are not founder policy.
 
 The script's SHA-256 is `6001bb11c8c1afe1f866b3dad6fa880bc526309c980f902502f99fc41c4074cf`. It has been tested only on a 9-record synthetic tape and has not yet run on real data or on Windows.
+
+## SCL-003C2-V: corrected verifier (v2)
+
+**FD-SCL-003C1 adopted.** ΔF(t) = flow_60s(t) − flow_60s(t − 10 s), for future replication only. It is not preregistration. The original SCL-003 HOLD and all thresholds are unchanged.
+
+No correction list from another reviewer was found in Git. The corrections below come from Claude's own review and from targeted synthetic tests.
+
+| # | Correction |
+|---|---|
+| K1 | Market-derived expected values removed from the source. C7 now compares a SHA-256 commitment of the canonical result string. Default output is public-safe (hashes, pass/fail, row-match counts); `--detail` adds private aggregates that must not be published |
+| K2 | The exchange-time imbalance variant is computed only on displayed rows; v1 was quadratic over all rows |
+| K3 | Displayed rows are matched to observer rows by full content, so duplicate receipt timestamps no longer break matching |
+| K4 | FD-SCL-003C1 is recorded in the output and applied as ΔF |
+| K5 | The verifier refuses to run on Python other than 3.12 |
+| K6 | **Defect found by testing:** v1 computed the 60 s imbalance before 60 s of trades had been observed. The observer leaves those rows empty, so on real data the evaluation could have diverged and produced a false HOLD. Fixed: the imbalance is undefined until a complete 60 s window exists |
+
+**Targeted synthetic results.** The tests used a generated 200 s tape, with no market data, and the observer only to produce the reference rows. **11 of 11 checks passed.**
+
+| Test | What it checks |
+|---|---|
+| Clean tape | PASS on C1–C7 |
+| Evaluation | Equal to a separately written reference evaluator |
+| Public output | Contains no prices |
+| Default SCL-003 commitment | Correctly fails on synthetic data |
+| Inverted maker side | C4 fails and the inversion is flagged. C5 still matches, which shows that same-code agreement does not validate the side convention |
+| Single corrupted observer value | C5 fails |
+| Dropped frame | Sequence gap detected; C1 fails |
+| Duplicate receipt timestamp | Rows matched and PASS |
+
+**Files:**
+
+| File | SHA-256 |
+|---|---|
+| Verifier v2 | `db51bb7b89b386124c5c9806fa426534aed328c2e0af24889d12eb535001ab45` |
+| Tests | `39a298612f28b16b5ca4768e0cfdb033e33d0cc72c2ffa84c62a9f5b933ceec6` |
+| v1 (superseded) | `6001bb11c8c1afe1f866b3dad6fa880bc526309c980f902502f99fc41c4074cf` |
+
+The files are delivered to the founder directly and are not committed here. The SCL-003 commitment is a hash of a small set of low-entropy numbers and could be recovered by brute force, so the source is kept out of this public repository.
+
+**Limits:**
+
+- Not yet run on the real recording, and not run on Windows.
+- Independence is partial: the verifier's author had read the observer, and it shares the capture's input files and clock.
