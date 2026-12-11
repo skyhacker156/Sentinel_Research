@@ -1,0 +1,35 @@
+# Raw and derived market recordings (never published)
+*.jsonl
+raw/
+recordings/
+captures/
+MOB*/
+*.pcap
+
+# Private evidence, screenshots and exports
+private/
+evidence_private/
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.har
+*.mhtml
+
+# Credentials and local configuration
+.env
+.env.*
+*.key
+*.pem
+secrets*
+credentials*
+*registry*
+
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
