@@ -130,3 +130,32 @@ How each finding was closed:
 - recording outside the capture window
 
 **Gate:** the verifier has not been run on the real tape. Do not run it there until this candidate has been retrieved and accepted.
+
+## SCL-003R1-V: evaluator for the second recording
+
+This is a founder-local evaluator for the second recording. It applies the frozen SCL-003 hypothesis, with FD-SCL-003C1 applied prospectively. Arms A, B and C, the timing conventions and the four fee scenarios are unchanged.
+
+It reports:
+
+- qualifying counts for each condition and arm
+- return distributions for each arm: n, wins, losses, mean, median, minimum and maximum, gross and at each fee level
+- integrity checks
+- an optional check of reported figures (claims check)
+
+| Item | Value |
+|---|---|
+| Location | Sentinel_EAR `claude/scl-003-v`, commit `0da358b58d104915fff2ad18a9561a6a90d2c676`, file `scl003/SCL003R1_V_RETURN.md` |
+| Evaluator SHA-256 | `b6b63fc5e8e71c9b11fd94254720ea0d99a1a71769b988465ba2ef3f6a8c3e20` |
+| Tests SHA-256 | `c9cbb57bfba9e9233a36d04b793803b13bd670398158224a65fe863a517226ff` |
+| Targeted synthetic checks | 16 of 16 pass |
+
+**What has not happened:**
+
+- The evaluator has not been run on either real recording.
+- No recording was accessed by Claude.
+
+**What stays in place:**
+
+- All output is local only.
+- The original HOLD, the unresolved C3 and C4, and the data-use clarification are all preserved.
+- Results rest on the observer's measurements. Matching counts verify the evaluation, not market truth.

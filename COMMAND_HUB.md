@@ -32,6 +32,7 @@ Shared model makers and shared inputs are disclosed. Using several models does n
 | ID | Assigned | State |
 |---|---|---|
 | RES-001 | Claude | Baseline committed; see return |
+| SCL-003R1-V | Claude (evaluator), founder (local run) | Evaluator at Sentinel_EAR `claude/scl-003-v` `0da358b`; run pending |
 | SCL-003C3-V | Claude (verifier), GPT (review), founder (acceptance and local run) | Verifier v4 at Sentinel_EAR `claude/scl-003-v` `cff4c65`; acceptance pending |
 | WP-05 R12 verification | Codex | Open (Sentinel_EAR) |
 

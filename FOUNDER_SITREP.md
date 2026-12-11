@@ -15,6 +15,7 @@ Establish this repository as Sentinel Labs' public research record and settle th
 | Research baseline (this repository) | Established by RES-001 |
 | SCL-003 | **HOLD.** No qualifying events. Downstream calculations independently reproduced; measurements unverified |
 | ΔF clarification | **FD-SCL-003C1 adopted** for future replication only; not preregistration; HOLD and thresholds unchanged |
+| SCL-003R1-V | Founder-local evaluator for the second recording at Sentinel_EAR `claude/scl-003-v` `0da358b`; 16/16 targeted synthetic checks; **founder-local run pending**; output local only |
 | SCL-003C3-V | GPT review findings V1–V4 and P1 closed; verifier v4 at Sentinel_EAR `claude/scl-003-v` `cff4c65`; 16/16 targeted synthetic checks; **acceptance for local run pending**, then founder-local run |
 | MOB-002, SCL-001, SCL-002, SCL-003-M | **No Git record located**; provenance needed before admission |
 | Publication rights for market-data numbers | Not established; numbers held locally |
