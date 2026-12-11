@@ -82,17 +82,18 @@ No correction list from another reviewer was found in Git. The corrections below
 | Dropped frame | Sequence gap detected; C1 fails |
 | Duplicate receipt timestamp | Rows matched and PASS |
 
-**Files:**
+**Files.** These are published on Sentinel_EAR, branch `claude/scl-003-v`, commit `c7ebe744d7a7aa741d31c08bda92404ce831b3b7`, in the `scl003/` folder, alongside the consolidated return `SCL003_V_RETURN.md`.
 
 | File | SHA-256 |
 |---|---|
-| Verifier v2 | `db51bb7b89b386124c5c9806fa426534aed328c2e0af24889d12eb535001ab45` |
-| Tests | `39a298612f28b16b5ca4768e0cfdb033e33d0cc72c2ffa84c62a9f5b933ceec6` |
+| Verifier v3 | `fb3e5f9a0e95c7e70006dd086e740708e7571f3c4c2b9d58cfd234af54c471ee` |
+| Tests | `c3eeeaabd84f09658a7d14c57857bfc1eab39214986e70a9d5161afe06299371` |
+| v2 (superseded) | `db51bb7b89b386124c5c9806fa426534aed328c2e0af24889d12eb535001ab45` |
 | v1 (superseded) | `6001bb11c8c1afe1f866b3dad6fa880bc526309c980f902502f99fc41c4074cf` |
 
-The files are delivered to the founder directly and are not committed here. The SCL-003 commitment is a hash of a small set of low-entropy numbers and could be recovered by brute force, so the source is kept out of this public repository.
+**v3 change.** v2's C7 check relied on a hash commitment that encoded a few low-entropy market figures. v3 removes it. C7 now requires the evaluation computed on independent measurements to be identical to the same evaluation computed on the observer's displayed values, which SCL-003-V had already reproduced against GPT's figures. The source contains no market-derived values. The 11/11 targeted checks pass on v3.
 
 **Limits:**
 
 - Not yet run on the real recording, and not run on Windows.
-- Independence is partial: the verifier's author had read the observer, and it shares the capture's input files and clock.
+- Independence is partial: the verifier's author had read the observer, and the verifier shares the capture's input files and clock.
