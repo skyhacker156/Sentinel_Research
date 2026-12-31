@@ -20,3 +20,7 @@ Recorded 2026-12-30 by Claude. Documentary work and two checks of code behaviour
 **Retire the figure.** It should not be quoted as a measured transfer entropy or used as a target or threshold. This agrees with Prospectus 001, addendum 2, and now rests on the file itself.
 
 What is **not** shown: that the underlying data had no dependence at all. The generating script and its input data were not found, so the sweep cannot be re-run.
+
+## Correction, 2026-12-30
+
+Finding 1 says the sweep file has 360 rows. It has **450** data rows, with `horizon` values 50, 100, 200, 500 and 1000. The lower count came from a capture error in this excavation that dropped rows with a blank standard-deviation field. The largest value, 0.4983 bits, is unchanged, and so are findings 2 and 3.
