@@ -9,7 +9,7 @@ Everything below is **DOCUMENTED** (stated in a retained record, not independent
 ## Research findings
 
 1. **No new testable trading edge was found** in what was read. **NEGATIVE**, limited to the coverage above.
-2. **No measurement behind the "0.498 bits" transfer-entropy figure has been found.** A conversation in the archive states that it was typed into code. This agrees with Prospectus 001, addendum 2, which recommends retiring it. One assistant reply advised keeping it as a target for later convergence tests. That advice should not be followed: tuning or testing toward a hand-entered number cannot confirm it.
+2. **No measurement behind the "0.498 bits" transfer-entropy figure has been found.** A conversation in the archive states that it was typed into code. This agrees with Prospectus 001, addendum 2, which recommends retiring it. One assistant reply advised keeping it as a target for later convergence tests. That advice should not be followed: tuning or testing toward a hand-entered number cannot confirm it. **Update:** a sweep file holding a matching value was later located; see [Excavation 003](003-te-figure-provenance.md). The advice to retire the figure stands.
 3. **Assistant endorsements are not evidence.** Some replies described the transfer-entropy trading work as validated. This excavation found no measurement supporting that description. Do not reuse it.
 4. **A trading-signal test built on crowd selection was never completed.** It has no result, positive or negative. **OPEN**
 5. **A test-suite weakness was reported:** an earlier suite reported success while missing most deliberately planted faults. The counts are already recorded in `rediscovery/001/DISPATCH_GPT_001.md` on branch `claude/rediscovery-001-a`.

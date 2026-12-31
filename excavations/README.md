@@ -13,6 +13,7 @@ Recorded 2026-12-30 by Claude. Documentary work only. Activation NONE. No regist
 | EVIDENCE-ROBUSTNESS-001-A | This repository, branch `claude/evidence-robustness-001-a`, commit `a16ff12` |
 | Chat archive sift | [001-chat-archive-sift.md](001-chat-archive-sift.md) |
 | Transfer-entropy sensor-fusion test series, recovered from a chat | [002-te-fusion-series.md](002-te-fusion-series.md) |
+| Provenance of the "0.498 bits" figure | [003-te-figure-provenance.md](003-te-figure-provenance.md) |
 
 Coverage limits of the first three are stated in those records. They did not read everything.
 
